@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditions d'Arborea</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Même feuille de papier crème que la page de confidentialité d'Arborea, pour que les deux pages se répondent */
+:root {
+  --fond: #f3efe6;
+  --papier: #fdfbf6;
+  --encre: #3a2a1f;
+  --doux: #6b5a4c;
+  --miel: #9a6a3a;
+  --sauge: #5b7a4c;
+  --encart: #ecebe4;
+  --bord: #e3dccd;
+  --titre: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #1d1915; --papier: #26211b; --encre: #f1e9dd; --doux: #c7b9a8; --miel: #e0ad74; --sauge: #9fc28c; --encart: #2f2a23; --bord: #3d362d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #1d1915; --papier: #26211b; --encre: #f1e9dd; --doux: #c7b9a8; --miel: #e0ad74; --sauge: #9fc28c; --encart: #2f2a23; --bord: #3d362d;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+}
+.feuille {
+  max-width: 700px; margin: 0 auto; background: var(--papier); border: 1px solid var(--bord); border-radius: 14px;
+  padding: clamp(22px, 6vw, 44px);
+}
+.surtitre { font-family: var(--titre); color: var(--sauge); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; margin: 0; }
+h1 { font-family: var(--titre); font-weight: 700; font-size: clamp(28px, 6vw, 38px); line-height: 1.15; margin: 4px 0 6px; text-wrap: balance; }
+.meta { color: var(--doux); font-size: 14px; margin: 0 0 22px; }
+h2 { font-family: var(--titre); color: var(--miel); font-weight: 700; font-size: 21px; margin: 28px 0 6px; text-wrap: balance; }
+p, li { max-width: 65ch; }
+ul { padding-left: 1.2em; margin: 6px 0; display: grid; gap: 4px; }
+.bref { background: var(--encart); border-radius: 10px; padding: 14px 18px; margin: 0 0 8px; }
+.adresse { font-weight: 700; user-select: all; word-break: break-word; }
+a { color: var(--sauge); font-weight: 600; }
+a:focus-visible { outline: 2px solid var(--miel); outline-offset: 2px; }
+footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--bord); color: var(--doux); font-size: 14px; }
+.langues { max-width: 700px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 8px; }
+.langues button { font: 600 14px var(--texte); color: var(--doux); background: var(--papier); border: 1px solid var(--bord); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.langues button[aria-pressed="true"] { color: var(--papier); background: var(--sauge); border-color: var(--sauge); }
+[hidden] { display: none !important; }
+.langues .accueil { margin-right: auto; align-self: center; font-weight: 700; text-decoration: none; color: var(--sauge); }
+
+/* habillage du site : la forêt d'Arborea derrière la feuille */
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-semibold.woff) format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+html { background: #2d3a22; }
+body { background: #94af99 url(img/foret.png) center top / 798px auto repeat; image-rendering: pixelated; position: relative; }
+body::before { content: ""; position: fixed; inset: 0; background: rgba(30, 44, 26, .3); pointer-events: none; z-index: 0; }
+body > * { position: relative; z-index: 1; image-rendering: auto; }
+.logo-site { display: block; width: min(60vw, 300px); margin: 0 auto 14px; }
+.logo-site img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(58,36,24,.4)); }
+.feuille { box-shadow: 0 6px 0 rgba(58,36,24,.35); border: 3px solid #5c3b29; }
+.langues .accueil { color: #fdf6e8 !important; text-shadow: 0 2px 2px rgba(0,0,0,.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feuille { border-color: #3d362d; } }
+</style>
+</head>
+<body>
+
+<a class="logo-site" href="./"><img src="img/logo.png" alt="Arborea"></a>
+<nav class="langues" aria-label="Langue / Language">
+  <a class="accueil" href="./">← Arborea</a>
+  <button type="button" data-choix="fr">Français</button>
+  <button type="button" data-choix="en">English</button>
+</nav>
+<main class="feuille" lang="fr" data-langue="fr">
+  <p class="surtitre">Jeu mobile Arborea</p>
+  <h1>Conditions d'utilisation</h1>
+  <p class="meta">Dernière mise à jour : 18 novembre 2026</p>
+
+  <p class="bref"><strong>En bref :</strong> Arborea est un jeu gratuit. Joue gentiment avec tes amis, garde ton code de sauvegarde pour toi, et souviens-toi que l'essence et les animaux du jeu n'ont pas de valeur en argent réel. Une question ? Écris à <span class="adresse">support.arborea@gmail.com</span>.</p>
+
+  <h2>1. Qui édite le jeu ?</h2>
+  <p>Arborea est édité par Marine Piedallu, entrepreneure individuelle établie en France, sous le nom de développeuse Kinaïa.</p>
+  <ul>
+    <li>SIRET : <span class="adresse">953 431 152 00016</span></li>
+    <li>Siège : La Seyne-sur-Mer (83500), France</li>
+    <li>Contact : <span class="adresse">support.arborea@gmail.com</span></li>
+  </ul>
+
+  <h2>2. Accepter ces conditions</h2>
+  <p>En installant ou en utilisant Arborea, tu acceptes ces conditions. Si tu n'es pas d'accord, n'utilise pas le jeu. Le jeu s'adresse aux personnes de 13 ans et plus.</p>
+
+  <h2>3. Un jeu gratuit</h2>
+  <ul>
+    <li>Arborea se télécharge et se joue gratuitement.</li>
+    <li>Le jeu ne propose aucun achat avec de l'argent réel pour le moment.</li>
+    <li>Le jeu pourra afficher des publicités : des publicités que tu choisis de regarder pour recevoir un bonus, et une petite bannière sur certains écrans. Regarder une publicité n'est jamais obligatoire pour avancer.</li>
+  </ul>
+
+  <h2>4. L'essence, les animaux et les objets du jeu</h2>
+  <p>L'essence, les coffres, les animaux, les poissons et tous les objets du jeu sont virtuels. Ils n'ont aucune valeur en argent réel : ils ne peuvent être ni vendus, ni échangés contre de l'argent, ni remboursés. Seuls les échanges prévus dans le jeu, entre amis, sont autorisés.</p>
+  <p>Pour garder le jeu équilibré, les prix, les récompenses et les chances des coffres peuvent changer d'une version à l'autre.</p>
+
+  <h2>5. Ta partie et ta sauvegarde</h2>
+  <ul>
+    <li>Ta partie est enregistrée sur ton appareil. Si tu effaces les données du jeu ou le désinstalles sans sauvegarde en ligne, ta partie est perdue.</li>
+    <li>La sauvegarde en ligne fonctionne avec un code. Toute personne qui connaît ce code peut récupérer ta partie : garde-le pour toi.</li>
+    <li>Le jeu est encore en développement. Malgré le soin apporté, un bug peut arriver. Si tu perds ta progression, écris au support : nous ferons de notre mieux, sans pouvoir garantir de la retrouver.</li>
+  </ul>
+
+  <h2>6. Jouer avec tes amis</h2>
+  <p>Les fonctions entre amis (code ami, visites, cadeaux, échanges, classements, événements) supposent un comportement respectueux. Il est interdit :</p>
+  <ul>
+    <li>de choisir un pseudo injurieux, haineux, à caractère sexuel ou qui se fait passer pour quelqu'un d'autre ;</li>
+    <li>de tricher, de modifier le jeu ou ses données, ou d'exploiter volontairement un bug pour obtenir un avantage ;</li>
+    <li>d'utiliser des programmes automatiques ou de perturber le fonctionnement des serveurs du jeu ;</li>
+    <li>de vendre ou d'acheter des comptes, des codes de sauvegarde ou des objets du jeu.</li>
+  </ul>
+  <p>En cas de manquement, l'éditrice peut retirer un pseudo, supprimer des scores ou couper l'accès aux fonctions en ligne.</p>
+
+  <h2>7. Tes données</h2>
+  <p>La façon dont le jeu utilise tes données est expliquée dans la politique de confidentialité : <a href="confidentialite.html#fr">Confidentialité d'Arborea</a>.</p>
+
+  <h2>8. Propriété</h2>
+  <p>Le jeu, ses dessins, ses animations, ses musiques, ses sons et ses textes appartiennent à l'éditrice. Tu peux faire des captures d'écran et des vidéos du jeu pour les partager, à condition de ne pas les vendre ni laisser croire qu'il s'agit d'une version officielle.</p>
+
+  <h2>9. Disponibilité du jeu</h2>
+  <p>Le jeu est fourni tel quel. Il peut être mis à jour, changer, être interrompu pour maintenance ou s'arrêter. Les fonctions en ligne dépendent de services extérieurs (Google) et d'une connexion Internet.</p>
+
+  <h2>10. Responsabilité</h2>
+  <p>L'éditrice ne peut pas être tenue responsable d'un dommage indirect lié à l'utilisation du jeu, dans les limites prévues par la loi. Rien dans ces conditions ne retire les droits que la loi te donne en tant que consommateur.</p>
+
+  <h2>11. Changements de ces conditions</h2>
+  <p>Ces conditions peuvent évoluer, par exemple quand une nouvelle fonction arrive dans le jeu. La date en haut de la page indique la dernière mise à jour. En continuant à jouer après un changement, tu acceptes la nouvelle version.</p>
+
+  <h2>12. Une question ou un désaccord ?</h2>
+  <p>Écris d'abord au support : <span class="adresse">support.arborea@gmail.com</span>. Nous chercherons une solution à l'amiable. Ces conditions sont soumises au droit français.</p>
+
+  <footer>Arborea · Conditions d'utilisation · Contact : support.arborea@gmail.com</footer>
+</main>
+
+<main class="feuille" lang="en" data-langue="en" hidden>
+  <p class="surtitre">Arborea mobile game</p>
+  <h1>Terms of use</h1>
+  <p class="meta">Last updated: 20 November 2026 · The French version is the reference version.</p>
+
+  <p class="bref"><strong>In short:</strong> Arborea is a free game. Play nicely with your friends, keep your save code to yourself, and remember that the essence and animals in the game have no real-money value. A question? Write to <span class="adresse">support.arborea@gmail.com</span>.</p>
+
+  <h2>1. Who publishes the game?</h2>
+  <p>Arborea is published by Marine Piedallu, a sole trader (entrepreneure individuelle) based in France, under the developer name Kinaïa.</p>
+  <ul>
+    <li>SIRET: <span class="adresse">953 431 152 00016</span></li>
+    <li>Registered office: La Seyne-sur-Mer (83500), France</li>
+    <li>Contact: <span class="adresse">support.arborea@gmail.com</span></li>
+  </ul>
+
+  <h2>2. Accepting these terms</h2>
+  <p>By installing or using Arborea, you accept these terms. If you don't agree, please don't use the game. The game is meant for people aged 13 and over.</p>
+
+  <h2>3. A free game</h2>
+  <ul>
+    <li>Arborea is free to download and play.</li>
+    <li>The game offers no real-money purchases for now.</li>
+    <li>The game may show ads: ads you choose to watch to receive a bonus, and a small banner on some screens. Watching an ad is never required to progress.</li>
+  </ul>
+
+  <h2>4. Essence, animals and in-game items</h2>
+  <p>Essence, chests, animals, fish and all in-game items are virtual. They have no real-money value: they cannot be sold, exchanged for money or refunded. Only the trades between friends offered inside the game are allowed.</p>
+  <p>To keep the game balanced, prices, rewards and chest odds may change from one version to another.</p>
+
+  <h2>5. Your game and your save</h2>
+  <ul>
+    <li>Your game is saved on your device. If you clear the game's data or uninstall it without an online save, your game is lost.</li>
+    <li>Online saves work with a code. Anyone who knows this code can recover your game: keep it to yourself.</li>
+    <li>The game is still in development. Despite our care, a bug can happen. If you lose your progress, write to support: we will do our best, but cannot guarantee to recover it.</li>
+  </ul>
+
+  <h2>6. Playing with your friends</h2>
+  <p>The friend features (friend code, visits, gifts, trades, leaderboards, events) require respectful behaviour. It is forbidden to:</p>
+  <ul>
+    <li>choose a nickname that is insulting, hateful, sexual, or that pretends to be someone else;</li>
+    <li>cheat, modify the game or its data, or deliberately exploit a bug to gain an advantage;</li>
+    <li>use automated programs or disrupt the game's servers;</li>
+    <li>sell or buy accounts, save codes or in-game items.</li>
+  </ul>
+  <p>In case of a breach, the publisher may remove a nickname, delete scores or cut access to the online features.</p>
+
+  <h2>7. Your data</h2>
+  <p>How the game uses your data is explained in the privacy policy: <a href="confidentialite.html#en">Arborea privacy policy</a>.</p>
+
+  <h2>8. Ownership</h2>
+  <p>The game, its artwork, animations, music, sounds and texts belong to the publisher. You may take screenshots and videos of the game to share them, as long as you don't sell them or suggest that they are an official version.</p>
+
+  <h2>9. Availability of the game</h2>
+  <p>The game is provided as is. It may be updated, changed, interrupted for maintenance or discontinued. Online features depend on outside services (Google) and on an Internet connection.</p>
+
+  <h2>10. Liability</h2>
+  <p>The publisher cannot be held liable for indirect damage linked to the use of the game, within the limits set by law. Nothing in these terms removes the rights the law gives you as a consumer.</p>
+
+  <h2>11. Changes to these terms</h2>
+  <p>These terms may change, for example when a new feature arrives in the game. The date at the top of the page shows the last update. By continuing to play after a change, you accept the new version.</p>
+
+  <h2>12. A question or a disagreement?</h2>
+  <p>First write to support: <span class="adresse">support.arborea@gmail.com</span>. We will look for an amicable solution. These terms are governed by French law.</p>
+
+  <footer>Arborea · Terms of use · Contact: support.arborea@gmail.com</footer>
+</main>
+<script>
+(function(){
+  function montrer(l){
+    document.querySelectorAll('[data-langue]').forEach(function(m){ m.hidden = m.getAttribute('data-langue') !== l; });
+    document.querySelectorAll('[data-choix]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-choix') === l ? 'true' : 'false'); });
+    document.documentElement.lang = l;
+    document.title = l === 'fr' ? "Conditions d'Arborea" : 'Arborea terms of use';
+  }
+  var l = (location.hash === '#en' || location.hash === '#fr') ? location.hash.slice(1)
+        : ((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+  document.querySelectorAll('[data-choix]').forEach(function(b){ b.addEventListener('click', function(){ montrer(b.getAttribute('data-choix')); }); });
+  montrer(l);
+})();
+</script>
+
+
+</body></html>

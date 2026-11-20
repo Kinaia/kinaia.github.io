@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arborea</title>
+<meta name="description" content="Arborea, un jeu mobile cosy en pixel art : fais pousser un grand chêne et accueille des animaux du monde entier.">
+<meta property="og:title" content="Arborea">
+<meta property="og:description" content="Fais pousser un grand chêne et accueille des animaux du monde entier.">
+<meta property="og:image" content="img/clairiere_jour.jpg">
+<link rel="icon" href="icone.png">
+<style>
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-semibold.woff) format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+
+:root {
+  --creme: #fdf6e8;
+  --brun: #5c3b29;
+  --brun-fonce: #3a2418;
+  --sauge: #8fa47d;
+  --sauge-fonce: #4a6b3c;
+  --miel: #e8a849;
+  --terracotta: #c8775a;
+  --nuit: #1c2440;
+  --sol: #94af99;           /* couleur du haut de la forêt, pour le fondu */
+  --px: 3px;               /* taille d'un pixel du jeu */
+  --police: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (min-width: 900px) { :root { --px: 4px; } }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: #2d3a22; color: var(--brun);
+  font-family: var(--police); font-weight: 600; font-size: 18px; line-height: 1.5;
+  overflow-x: hidden;
+}
+img { image-rendering: pixelated; }
+a { color: inherit; }
+
+/* ───────────── 1. La clairière (haut de page) ───────────── */
+.clairiere {
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  background: #8ec6e8 url(img/clairiere_jour.jpg) center 30% / cover no-repeat;
+  transition: background-image .6s;
+}
+/* écran large : l'image entière au centre, la même image floutée autour */
+.tableau { display: none; }
+@media (min-aspect-ratio: 4/5) {
+  .clairiere::before {
+    content: ""; position: absolute; inset: -40px; z-index: 0;
+    background: inherit; background-size: cover; filter: blur(16px) brightness(.75) saturate(1.1);
+  }
+  .tableau {
+    display: block; position: absolute; inset: 0; z-index: 1;
+    background: url(img/clairiere_jour.jpg) center / auto 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    width: calc(100svh * 1536 / 2736 * 1.12); left: 50%; transform: translateX(-50%);
+  }
+  .nuit .tableau { background-image: url(img/clairiere_nuit.jpg); }
+}
+.nuit { --sol: #3d4a5a; }
+.nuit .clairiere { background-image: url(img/clairiere_nuit.jpg); background-color: var(--nuit); }
+.clairiere::after { /* fondu vers la forêt du dessous */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 22vh;
+  background: linear-gradient(to bottom, transparent, var(--sol));
+  pointer-events: none;
+}
+.logo {
+  position: relative; z-index: 3; width: min(78vw, 520px); height: auto; margin-top: max(84px, 9vh);
+  image-rendering: auto; filter: drop-shadow(0 6px 0 rgba(58,36,24,.35));
+  animation: flotte 5s ease-in-out infinite;
+}
+@keyframes flotte { 50% { transform: translateY(-8px); } }
+
+.coin { position: absolute; z-index: 5; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; }
+.rondelle {
+  width: calc(var(--px) * 16); height: calc(var(--px) * 16); border: 0; padding: 0; cursor: pointer;
+  background: url(img/rondelle.png) center / 100% 100% no-repeat; image-rendering: pixelated;
+  font: 700 15px/1 var(--police); color: var(--brun);
+  display: grid; place-items: center; transition: transform .15s;
+}
+.rondelle:hover { transform: rotate(-8deg) scale(1.06); }
+.rondelle:active { transform: scale(.92); }
+.rondelle[aria-pressed="false"] { filter: saturate(.5) brightness(.85); }
+.rondelle .astre { font-size: 20px; }
+
+/* nuages qui passent (le jour) */
+.nuage { position: absolute; z-index: 2; top: 0; left: 0; height: auto; opacity: .95; animation: passe linear infinite; pointer-events: none; }
+.nuit .nuage { opacity: 0; }
+@keyframes passe { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+
+/* lucioles (la nuit) et étincelles */
+.lucioles { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1s; }
+.nuit .lucioles { opacity: 1; }
+.luciole {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: #fff3a8; box-shadow: 0 0 10px 4px rgba(255, 220, 110, .7);
+  animation: luit 4s ease-in-out infinite, erre 9s ease-in-out infinite alternate;
+}
+@keyframes luit { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+@keyframes erre { to { transform: translate(28px, -36px); } }
+
+/* le hibou qui traverse la clairière */
+.hibou-vol {
+  position: absolute; z-index: 4; top: 26%; left: 0;
+  width: calc(var(--px) * 32); height: calc(var(--px) * 32);
+  background: url(img/hibou_vol.png) 0 0 / 800% 100% no-repeat; image-rendering: pixelated;
+  animation: battements .7s steps(8) infinite, traverse 16s linear infinite;
+  pointer-events: none;
+}
+@keyframes battements { to { background-position: 114.2857% 0; } }
+@keyframes traverse {
+  0%   { transform: translate(-20vw, 0); }
+  30%  { transform: translate(40vw, -40px); }
+  55%  { transform: translate(120vw, 20px); }
+  100% { transform: translate(120vw, 20px); }
+}
+
+.appel { position: relative; z-index: 3; margin-top: auto; margin-bottom: max(40px, 8vh); display: grid; justify-items: center; gap: 14px; }
+
+/* Les planches du jeu (bordure 9-slice, pixels nets) */
+.planche {
+  display: inline-flex; align-items: center; gap: 10px;
+  border-style: solid; border-width: calc(var(--px) * 4);
+  border-image: url(img/planche_verte.png) 4 fill / calc(var(--px) * 4) stretch;
+  image-rendering: pixelated;
+  padding: 4px 18px 8px; color: var(--creme); text-decoration: none;
+  font: 700 21px/1.1 var(--police); letter-spacing: .01em;
+  text-shadow: 0 2px 0 rgba(40, 60, 30, .6);
+  transition: transform .15s; cursor: pointer;
+}
+.planche:hover { transform: translateY(-2px); }
+.planche:active { transform: translateY(2px) scale(.98); }
+.planche img { width: calc(var(--px) * 7); height: auto; }
+.coin .rondelle { font-size: 15px; }
+.planche.terracotta { border-image-source: url(img/planche_terracotta.png); text-shadow: 0 2px 0 rgba(90, 40, 20, .6); }
+.sous-appel { color: var(--creme); font-size: 15px; text-shadow: 0 2px 4px rgba(0,0,0,.6); margin: 0; }
+.descendre { width: calc(var(--px) * 8); animation: rebond 1.6s ease-in-out infinite; }
+@keyframes rebond { 50% { transform: translateY(8px); } }
+
+/* ───────────── 2. La forêt (le reste de la page) ───────────── */
+.foret {
+  position: relative;
+  background: #2d3a22 url(img/foret.png) center top / calc(var(--px) * 266) auto repeat;
+  image-rendering: pixelated;
+  padding: 10px 16px 0; overflow: hidden;
+}
+.foret::before { /* voile doux pour garder les textes lisibles */
+  content: ""; position: absolute; inset: 0; background: rgba(30, 44, 26, .25); pointer-events: none; transition: background .6s;
+}
+.nuit .foret::before { background: rgba(14, 20, 48, .62); }
+.foret::after { /* la forêt reprend la couleur de la clairière en haut */
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; background: linear-gradient(var(--sol), transparent); pointer-events: none;
+}
+.libellule {
+  position: absolute; z-index: 3; top: 0; left: 0; width: calc(var(--px) * 16); height: calc(var(--px) * 16);
+  background: url(img/libellule.png) 0 0 / 800% 100% no-repeat; image-rendering: pixelated;
+  animation: battements .35s steps(8) infinite, papillonne 22s ease-in-out infinite; pointer-events: none;
+}
+@keyframes papillonne {
+  0%   { transform: translate(-10vw, 30vh); }
+  25%  { transform: translate(30vw, 22vh) ; }
+  40%  { transform: translate(55vw, 40vh); }
+  60%  { transform: translate(80vw, 30vh); }
+  100% { transform: translate(115vw, 46vh); }
+}
+.papier {
+  background: var(--creme); border: 3px solid var(--brun); border-radius: 4px;
+  box-shadow: 0 3px 0 rgba(58,36,24,.35); padding: 12px 16px 4px; margin-top: 4px;
+}
+.section { position: relative; max-width: 760px; margin: 0 auto; padding: 28px 0; }
+
+/* panneau suspendu à sa branche */
+.suspendu { position: relative; display: grid; justify-items: center; }
+.suspendu .branche-haut { width: min(100%, calc(var(--px) * 222)); height: auto; position: relative; z-index: 2; }
+.panneau {
+  position: relative; z-index: 1; margin-top: calc(var(--px) * -30);
+  width: min(100%, 620px);
+  border-style: solid; border-width: calc(var(--px) * 13);
+  border-image: url(img/panneau.png) 18 fill / calc(var(--px) * 13) stretch;
+  image-rendering: pixelated;
+  padding: 4px 6px 8px;
+  color: var(--brun-fonce);
+  transform-origin: 50% -40px;
+  animation: balance 6s ease-in-out infinite;
+}
+@keyframes balance { 0%,100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
+.panneau h2, .titre-plaque {
+  font: 700 26px/1.2 var(--police); margin: 0 0 8px; color: var(--brun-fonce); text-align: center;
+}
+.panneau p { margin: 0 0 10px; text-wrap: pretty; }
+.panneau h2 { color: var(--creme); text-shadow: 0 2px 0 rgba(58,36,24,.8); }
+.panneau .mot { color: #7a3f1d; }
+
+/* plaque de titre posée sur la forêt */
+.plaque {
+  display: block; width: fit-content; margin: 0 auto 6px;
+  border-style: solid; border-width: calc(var(--px) * 5);
+  border-image: url(img/plaque.png) 5 fill / calc(var(--px) * 5) stretch;
+  image-rendering: pixelated;
+  padding: 0 22px 4px; color: var(--creme);
+  font: 700 22px/1.3 var(--police); text-shadow: 0 2px 0 rgba(58,36,24,.7);
+}
+
+/* les habitants sur leur branche */
+.habitants { position: relative; margin-top: 18px; }
+.perchoir { position: relative; width: min(108%, 720px); left: 50%; transform: translateX(-50%); aspect-ratio: 223 / 48; margin-top: calc(var(--px) * 24); }
+.perchoir .bois { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.animaux {
+  position: absolute; left: 0; right: 0; bottom: 60%;
+  display: flex; justify-content: center; align-items: flex-end; gap: 0;
+}
+.animal {
+  position: relative; width: calc(var(--px) * 26); height: calc(var(--px) * 26);
+  border: 0; padding: 0; cursor: pointer; background: transparent;
+  margin: 0 calc(var(--px) * -3);
+}
+.animal i {
+  position: absolute; inset: 0; display: block;
+  background-repeat: no-repeat; background-size: 800% 100%; background-position: 0 0;
+  image-rendering: pixelated;
+  animation: respire 1.2s steps(8) infinite;
+}
+@keyframes respire { to { background-position: 114.2857% 0; } }
+.animal:hover i, .animal:focus-visible i { filter: drop-shadow(0 0 4px rgba(255, 230, 150, .9)); }
+.animal:focus-visible { outline: none; }
+.nom {
+  position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%) scale(.9);
+  white-space: nowrap; font-size: 14px; padding: 2px 10px; border-radius: 4px;
+  background: var(--creme); color: var(--brun); border: 2px solid var(--brun);
+  opacity: 0; transition: .2s; pointer-events: none;
+}
+.animal:hover .nom, .animal:focus-visible .nom, .animal.parle .nom { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.pop { position: absolute; left: 50%; top: 10%; width: calc(var(--px) * 6); pointer-events: none; animation: monte 1s ease-out forwards; }
+@keyframes monte { from { transform: translate(-50%, 0) scale(.6); opacity: 1; } to { transform: translate(-50%, -60px) scale(1.2); opacity: 0; } }
+.astuce { text-align: center; color: var(--creme); font-size: 15px; margin: 10px 0 0; text-shadow: 0 2px 3px rgba(0,0,0,.7); }
+
+/* ce qu'on fait dans le jeu : petites pancartes */
+.activites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+@media (min-width: 700px) { .activites { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.pancarte {
+  border-style: solid; border-width: 36px;
+  border-image: url(img/panneau.png) 18 fill / 36px stretch;
+  image-rendering: pixelated; padding: 0 0 2px; text-align: center; color: var(--brun-fonce);
+  transition: transform .2s;
+}
+.pancarte:hover { transform: rotate(-1.2deg) translateY(-3px); }
+.pancarte:nth-child(even):hover { transform: rotate(1.2deg) translateY(-3px); }
+.pancarte .icone { height: 54px; width: auto; display: block; margin: -8px auto 2px; }
+.pancarte h3 { font: 700 19px/1.15 var(--police); margin: 0 0 2px; color: var(--creme); text-shadow: 0 2px 0 rgba(58,36,24,.8); }
+.pancarte p { margin: 0; font-size: 14.5px; line-height: 1.35; }
+@media (min-width: 700px) { .pancarte h3 { font-size: 21px; } .pancarte p { font-size: 16px; } .pancarte .icone { height: 66px; } }
+
+/* liens utiles */
+.liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 8px 0 4px; }
+.mail { display: block; text-align: center; font-weight: 700; user-select: all; font-size: 16px; white-space: nowrap; }
+
+/* pied de page : le renard dort */
+.pied { position: relative; text-align: center; padding: 24px 16px 40px; color: var(--creme); font-size: 14px; }
+.dodo {
+  display: block; margin: 0 auto 6px; width: calc(var(--px) * 30); height: calc(var(--px) * 30);
+  background: url(img/renard_dodo.png) 0 0 / 800% 100% no-repeat; image-rendering: pixelated;
+  animation: respire 2.4s steps(8) infinite;
+}
+.zzz { position: absolute; left: 50%; top: 18px; margin-left: 30px; font: 700 18px var(--police); color: var(--creme); animation: zzz 2.4s ease-out infinite; }
+@keyframes zzz { from { opacity: 0; transform: translate(0, 10px); } 30% { opacity: 1; } to { opacity: 0; transform: translate(14px, -24px); } }
+.pied p { margin: 2px 0; text-shadow: 0 2px 3px rgba(0,0,0,.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="clairiere" id="haut">
+  <div class="coin">
+    <button class="rondelle" type="button" id="ciel" aria-label="Jour ou nuit"><span class="astre" aria-hidden="true">☀</span></button>
+    <button class="rondelle" type="button" data-choix="fr" aria-pressed="true">FR</button>
+    <button class="rondelle" type="button" data-choix="en" aria-pressed="false">EN</button>
+  </div>
+
+  <div class="tableau" aria-hidden="true"></div>
+  <img class="nuage" src="img/nuage1.png" alt="" style="top:9%; width:calc(var(--px)*63); animation-duration:70s; animation-delay:-20s">
+  <img class="nuage" src="img/nuage2.png" alt="" style="top:18%; width:calc(var(--px)*47); animation-duration:95s; animation-delay:-60s">
+  <div class="lucioles" id="lucioles" aria-hidden="true"></div>
+  <div class="hibou-vol" aria-hidden="true"></div>
+
+  <h1 style="margin:0"><img class="logo" src="img/logo.png" alt="Arborea" width="700" height="243"></h1>
+
+  <div class="appel">
+    <a class="planche" href="https://play.google.com/store/apps/details?id=com.kikoda.arborea">
+      <img src="img/pousse.png" alt=""><span data-t="jouer">Jouer sur Google Play</span>
+    </a>
+    <p class="sous-appel" data-t="gratuit">Gratuit · Android</p>
+    <a href="#bienvenue" aria-label="Descendre"><img class="descendre" src="img/feuille.png" alt=""></a>
+  </div>
+</header>
+
+<main class="foret">
+  <div class="libellule" aria-hidden="true"></div>
+
+  <section class="section" id="bienvenue">
+    <div class="suspendu">
+      <img class="branche-haut" src="img/branche.png" alt="" width="222" height="110">
+      <div class="panneau">
+        <h2 data-t="bienvenue-titre">Bienvenue dans la forêt</h2>
+        <div class="papier">
+        <p data-t="bienvenue-1">Arborea est un petit coin de forêt à faire grandir <span class="mot">à ton rythme</span>. Arrose ton grand chêne, choisis la plante de chaque branche et accueille des animaux venus du monde entier.</p>
+        <p data-t="bienvenue-2">Quand leurs bulles d'essence sont pleines, viens la récolter, puis fais pousser un nouvel étage. Sans pression, quelques minutes par jour.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section habitants" aria-labelledby="titre-habitants">
+    <span class="plaque" id="titre-habitants" data-t="habitants">Quelques habitants</span>
+    <div class="perchoir">
+      <div class="animaux" id="animaux"></div>
+      <img class="bois" src="img/arbre_branche.png" alt="" width="223" height="48">
+    </div>
+    <p class="astuce" data-t="astuce">Touche un animal pour le saluer</p>
+  </section>
+
+  <section class="section" aria-labelledby="titre-activites">
+    <span class="plaque" id="titre-activites" data-t="activites">Dans ta forêt</span>
+    <div class="activites">
+      <div class="pancarte"><img class="icone" src="img/coffre.png" alt=""><h3 data-t="a1-t">Des coffres</h3><p data-t="a1">Des dizaines d'espèces à découvrir, parfois aux couleurs rares.</p></div>
+      <div class="pancarte"><img class="icone" src="img/carnet.png" alt="" style="image-rendering:auto"><h3 data-t="a2-t">Un carnet</h3><p data-t="a2">Chaque animal a sa fiche et une anecdote vraie.</p></div>
+      <div class="pancarte"><img class="icone" src="img/nids.png" alt=""><h3 data-t="a3-t">Les nids</h3><p data-t="a3">Des centaines de petits casse-têtes et un défi par jour.</p></div>
+      <div class="pancarte"><img class="icone" src="img/peche.png" alt=""><h3 data-t="a4-t">La pêche</h3><p data-t="a4">Quatre coins de pêche et des coffres engloutis.</p></div>
+      <div class="pancarte"><img class="icone" src="img/coeur.png" alt=""><h3 data-t="a5-t">Tes amis</h3><p data-t="a5">Visite leur arbre et échangez des animaux.</p></div>
+      <div class="pancarte"><img class="icone" src="img/feuille.png" alt=""><h3 data-t="a6-t">Une forêt vivante</h3><p data-t="a6">Jour, nuit, saisons et même la météo de chez toi.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="infos">
+    <div class="suspendu">
+      <img class="branche-haut" src="img/branche.png" alt="" width="222" height="110" style="transform:scaleX(-1)">
+      <div class="panneau">
+        <h2 data-t="infos-titre">Le coin des infos</h2>
+        <div class="liens">
+          <a class="planche" href="confidentialite.html" data-lien="confidentialite.html"><span data-t="conf">Confidentialité</span></a>
+          <a class="planche terracotta" href="conditions.html" data-lien="conditions.html"><span data-t="cond">Conditions</span></a>
+        </div>
+        <p style="text-align:center; margin:12px 0 2px" data-t="contact">Une question, un bug, une idée ? Écris-moi :</p>
+        <span class="mail">support.arborea@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pied">
+    <span class="dodo" aria-hidden="true"></span><span class="zzz" aria-hidden="true">z</span>
+    <p data-t="pied">Arborea · un jeu de Kinaïa, développeuse indépendante en France</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // ── Textes en anglais (le français est déjà dans la page) ──
+  var EN = {
+    "jouer": "Play on Google Play", "gratuit": "Free · Android",
+    "bienvenue-titre": "Welcome to the forest",
+    "bienvenue-1": "Arborea is a little corner of forest to grow <span class=\"mot\">at your own pace</span>. Water your great oak, choose the plant on each branch and welcome animals from all over the world.",
+    "bienvenue-2": "When their essence bubbles are full, come and collect it, then grow a new level. No pressure, a few minutes a day.",
+    "habitants": "A few residents", "astuce": "Tap an animal to say hello",
+    "activites": "In your forest",
+    "a1-t": "Chests", "a1": "Dozens of species to discover, sometimes in rare colours.",
+    "a2-t": "A notebook", "a2": "Every animal has its own card and a true fun fact.",
+    "a3-t": "The nests", "a3": "Hundreds of little puzzles and a daily challenge.",
+    "a4-t": "Fishing", "a4": "Four fishing spots and sunken chests.",
+    "a5-t": "Your friends", "a5": "Visit their tree and trade animals.",
+    "a6-t": "A living forest", "a6": "Day, night, seasons and even your local weather.",
+    "infos-titre": "Information corner", "conf": "Privacy", "cond": "Terms",
+    "contact": "A question, a bug, an idea? Write to me:",
+    "pied": "Arborea · a game by Kinaïa, independent developer in France"
+  };
+  var FR = {};
+  document.querySelectorAll("[data-t]").forEach(function (e) { FR[e.dataset.t] = e.innerHTML; });
+
+  var ANIMAUX = [
+    ["ecureuil", "Écureuil roux", "Red squirrel"],
+    ["herisson", "Hérisson", "Hedgehog"],
+    ["renard", "Renard roux", "Red fox"],
+    ["harfang", "Harfang des neiges", "Snowy owl"],
+    ["pandaroux", "Panda roux", "Red panda"],
+    ["capybara", "Capybara", "Capybara"],
+    ["loutre", "Loutre", "Otter"]
+  ];
+  var langue = "fr";
+  var zone = document.getElementById("animaux");
+  ANIMAUX.forEach(function (a, n) {
+    var b = document.createElement("button");
+    b.className = "animal"; b.type = "button";
+    b.innerHTML = '<i style="background-image:url(img/' + a[0] + '.png); animation-delay:-' + (n * 0.17).toFixed(2) + 's"></i><span class="nom"></span>';
+    b.addEventListener("click", function () {
+      var pop = document.createElement("img");
+      pop.src = Math.random() < .5 ? "img/coeur.png" : "img/essence.png"; pop.className = "pop"; pop.alt = "";
+      b.appendChild(pop); setTimeout(function () { pop.remove(); }, 1000);
+      b.classList.add("parle"); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("parle"); }, 1400);
+    });
+    zone.appendChild(b);
+  });
+
+  function montrer(l) {
+    langue = l;
+    var dico = l === "en" ? EN : FR;
+    document.querySelectorAll("[data-t]").forEach(function (e) { if (dico[e.dataset.t]) e.innerHTML = dico[e.dataset.t]; });
+    document.querySelectorAll("[data-choix]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.choix === l ? "true" : "false"); });
+    document.querySelectorAll("[data-lien]").forEach(function (a) { a.href = a.dataset.lien + "#" + l; });
+    zone.querySelectorAll(".animal").forEach(function (b, i) {
+      var nom = ANIMAUX[i][l === "en" ? 2 : 1];
+      b.querySelector(".nom").textContent = nom; b.setAttribute("aria-label", nom);
+    });
+    document.documentElement.lang = l;
+    try { localStorage.setItem("arborea-langue", l); } catch (e) {}
+  }
+  var choisie = null;
+  try { choisie = localStorage.getItem("arborea-langue"); } catch (e) {}
+  if (location.hash === "#en" || location.hash === "#fr") choisie = location.hash.slice(1);
+  if (!choisie) choisie = (navigator.language || "fr").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  document.querySelectorAll("[data-choix]").forEach(function (b) { b.addEventListener("click", function () { montrer(b.dataset.choix); }); });
+  montrer(choisie);
+
+  // ── Jour ou nuit, comme dans le jeu (nuit de 20 h à 7 h) ──
+  var h = new Date().getHours();
+  var nuit = h < 7 || h >= 20;
+  var ciel = document.getElementById("ciel");
+  function appliquer() {
+    document.body.classList.toggle("nuit", nuit);
+    ciel.querySelector(".astre").textContent = nuit ? "☾" : "☀";
+  }
+  ciel.addEventListener("click", function () { nuit = !nuit; appliquer(); });
+  appliquer();
+
+  // ── Lucioles ──
+  var luc = document.getElementById("lucioles");
+  for (var i = 0; i < 22; i++) {
+    var l = document.createElement("span"); l.className = "luciole";
+    l.style.left = (5 + Math.random() * 90) + "%"; l.style.top = (35 + Math.random() * 55) + "%";
+    l.style.animationDelay = (-Math.random() * 4).toFixed(2) + "s, " + (-Math.random() * 9).toFixed(2) + "s";
+    luc.appendChild(l);
+  }
+})();
+</script>
+</body>
+</html>

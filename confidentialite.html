@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Confidentialité d'Arborea</title>
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root {
+  --fond: #f3efe6; --papier: #fdfbf6; --encre: #3a2a1f; --doux: #6b5a4c; --miel: #9a6a3a; --sauge: #5b7a4c;
+  --encart: #ecebe4; --bord: #e3dccd;
+  --titre: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --texte: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fond: #1d1915; --papier: #26211b; --encre: #f1e9dd; --doux: #c7b9a8; --miel: #e0ad74; --sauge: #9fc28c; --encart: #2f2a23; --bord: #3d362d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fond: #1d1915; --papier: #26211b; --encre: #f1e9dd; --doux: #c7b9a8; --miel: #e0ad74; --sauge: #9fc28c; --encart: #2f2a23; --bord: #3d362d;
+  color-scheme: dark;
+}
+body {
+  margin: 0; background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+}
+.feuille { max-width: 700px; margin: 0 auto; background: var(--papier); border: 1px solid var(--bord); border-radius: 14px; padding: clamp(22px, 6vw, 44px); }
+.sur { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sauge); margin: 0 0 6px; }
+h1 { font-family: var(--titre); font-weight: 700; font-size: clamp(30px, 6vw, 40px); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+.date { color: var(--doux); font-size: 14px; margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--bord); }
+.bref { background: var(--encart); border-left: 4px solid var(--sauge); border-radius: 6px; padding: 12px 18px; margin: 0 0 26px; }
+h2 { font-family: var(--titre); font-weight: 700; color: var(--miel); font-size: 21px; margin: 30px 0 10px; text-wrap: balance; }
+p, li { max-width: 65ch; }
+ul { padding-left: 20px; margin: 10px 0; display: grid; gap: 4px; }
+.mail { font-weight: 700; user-select: all; }
+.nouveau { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sauge); border: 1px solid var(--sauge); border-radius: 4px; padding: 1px 6px; vertical-align: 3px; margin-left: 6px; }
+footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--bord); color: var(--doux); font-size: 13px; }
+a { color: var(--miel); }
+.langues { max-width: 700px; margin: 0 auto 12px; display: flex; justify-content: flex-end; gap: 8px; }
+.langues button { font: 600 14px var(--texte); color: var(--doux); background: var(--papier); border: 1px solid var(--bord); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.langues button[aria-pressed="true"] { color: var(--papier); background: var(--sauge); border-color: var(--sauge); }
+.langues .accueil { margin-right: auto; align-self: center; font-weight: 700; text-decoration: none; color: var(--sauge); }
+
+/* habillage du site : la forêt d'Arborea derrière la feuille */
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-semibold.woff) format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url(polices/baloo2-bold.woff) format("woff"); font-weight: 700; font-display: swap; }
+html { background: #2d3a22; }
+body { background: #94af99 url(img/foret.png) center top / 798px auto repeat; image-rendering: pixelated; position: relative; }
+body::before { content: ""; position: fixed; inset: 0; background: rgba(30, 44, 26, .3); pointer-events: none; z-index: 0; }
+body > * { position: relative; z-index: 1; image-rendering: auto; }
+.logo-site { display: block; width: min(60vw, 300px); margin: 0 auto 14px; }
+.logo-site img { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 0 rgba(58,36,24,.4)); }
+.feuille { box-shadow: 0 6px 0 rgba(58,36,24,.35); border: 3px solid #5c3b29; }
+.langues .accueil { color: #fdf6e8 !important; text-shadow: 0 2px 2px rgba(0,0,0,.5); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .feuille { border-color: #3d362d; } }
+</style>
+</head>
+<body>
+<a class="logo-site" href="./"><img src="img/logo.png" alt="Arborea"></a>
+<nav class="langues" aria-label="Langue / Language">
+  <a class="accueil" href="./">← Arborea</a>
+  <button type="button" data-choix="fr">Français</button>
+  <button type="button" data-choix="en">English</button>
+</nav>
+<main class="feuille" lang="fr" data-langue="fr">
+  <p class="sur">Jeu mobile Arborea</p>
+  <h1>Politique de confidentialité</h1>
+  <p class="date">Dernière mise à jour : 20 novembre 2026 · Éditrice : Kinaïa, développeuse indépendante (France)</p>
+
+  <div class="bref">
+    En bref : Arborea propose des <strong>publicités que tu choisis de regarder</strong> pour gagner un bonus, et un petit bandeau publicitaire dans le mini-jeu des nids. Elles sont fournies par <strong>Google AdMob</strong>, avec ton accord en Europe. Le jeu n'a <strong>aucun outil de mesure d'audience</strong> et <strong>aucun achat</strong>, et ne demande ni ton nom, ni ton e-mail. Quelques données de jeu sont envoyées en ligne pour faire marcher les amis et la sauvegarde en ligne. Si tu l'acceptes, ta position <strong>approximative</strong> sert seulement à accorder la météo de la forêt avec celle de chez toi.
+  </div>
+
+  <h2>1. Qui est responsable de tes données ?</h2>
+  <p>Le jeu Arborea est édité par Kinaïa, développeuse indépendante établie en France. Pour toute question sur tes données, ou pour demander leur suppression, écris à :</p>
+  <p class="mail">support.arborea@gmail.com</p>
+
+  <h2>2. Les données enregistrées sur ton appareil</h2>
+  <p>Ta partie (essence, niveau de l'arbre, animaux, objectifs, réglages) est enregistrée dans un fichier sur ton téléphone ou ta tablette. Elle reste sur ton appareil, sauf dans les cas décrits ci-dessous.</p>
+  <p>Les rappels (par exemple « tes bulles d'essence sont prêtes ») sont des notifications programmées par le jeu sur ton appareil. Aucune donnée n'est envoyée pour cela, et tu peux les couper dans les réglages de ton appareil.</p>
+
+  <h2>3. Les données envoyées en ligne</h2>
+  <p>Le jeu utilise <strong>Google Firebase</strong> (Authentication et Cloud Firestore), un service de Google, pour les fonctions en ligne :</p>
+  <ul>
+    <li><strong>Un identifiant anonyme</strong>, créé au premier lancement. Il ne contient ni nom, ni e-mail, ni numéro de téléphone.</li>
+    <li><strong>Pour les amis</strong> : ton code ami, le pseudo que tu choisis (n'y mets pas ton vrai nom si tu ne le souhaites pas), l'état de ton arbre et de ta Tanière (pour que tes amis puissent les visiter), quelques chiffres de jeu pour le classement entre amis (par exemple ton essence ou tes temps au mini-jeu), les animaux que tu demandes, ainsi que les cadeaux et les échanges entre amis.</li>
+    <li><strong>Pour la sauvegarde en ligne</strong> : quand tu touches « Sauvegarder en ligne » (ou lors du passage d'une ancienne version du jeu à la version du Play Store), une copie de ta partie est enregistrée sous un code. Toute personne qui connaît ce code peut récupérer cette partie : garde-le pour toi.</li>
+  </ul>
+  <p>Ces données servent uniquement à faire fonctionner le jeu. Elles ne sont ni vendues, ni louées, ni utilisées pour de la publicité.</p>
+
+  <h2>4. Les publicités <span class="nouveau">Nouveau</span></h2>
+  <p>Les publicités d'Arborea sont fournies par <strong>Google AdMob</strong>, un service de Google :</p>
+  <ul>
+    <li><strong>Publicités récompensées</strong> : elles ne se lancent jamais toutes seules. Tu choisis de regarder une courte vidéo pour gagner un bonus (par exemple des appâts ou un coffre plus rapide), avec un nombre limité par jour.</li>
+    <li><strong>Un bandeau</strong> en bas de l'écran, seulement pendant le mini-jeu des nids.</li>
+    <li>Les publicités sont réglées pour être <strong>adaptées à tous les publics</strong>.</li>
+  </ul>
+  <p>Pour afficher ces publicités, Google peut recevoir des informations sur ton appareil (modèle, système, langue, adresse IP, et l'identifiant publicitaire de l'appareil si tu l'autorises), comme décrit dans <a href="https://policies.google.com/technologies/partner-sites?hl=fr">la page de Google sur l'utilisation des données par ses partenaires</a>.</p>
+  <ul>
+    <li><strong>En Europe, au Royaume-Uni et en Suisse</strong> : au premier lancement, une fenêtre de Google te demande ton accord. Sans accord, les publicités ne sont pas personnalisées.</li>
+    <li><strong>Tu peux changer d'avis à tout moment</strong> : dans le jeu, Profil, puis Options, puis « Mes choix de pub ».</li>
+    <li>Tu peux aussi réinitialiser ou supprimer l'identifiant publicitaire dans les réglages de ton appareil (Google, puis Annonces).</li>
+  </ul>
+  <p>Pendant la phase de test du jeu, seules des publicités de test de Google sont affichées.</p>
+
+  <h2>5. La météo de la forêt</h2>
+  <p>Dans la forêt d'Arborea, il pleut, il neige ou il y a du brouillard quand c'est le cas dans la vraie vie. Pour cela, le jeu demande une seule fois, par la fenêtre d'autorisation d'Android, l'accès à ta <strong>position approximative</strong>. C'est facultatif.</p>
+  <ul>
+    <li><strong>Si tu acceptes</strong> : le jeu lit la dernière position approximative connue de ton appareil, sans allumer le GPS, et l'<strong>arrondit à environ 10 km</strong> (l'échelle d'une ville). Cette position arrondie est envoyée au service météo gratuit <strong>Open-Meteo</strong> (open-meteo.com) pour savoir le temps qu'il fait. Elle n'est pas envoyée à Firebase, n'est pas montrée à tes amis et ne sert à rien d'autre.</li>
+    <li><strong>Si tu refuses</strong> : le jeu ne lit aucune position. Il demande à Open-Meteo la météo de la grande ville correspondant au <strong>fuseau horaire</strong> ou au <strong>pays</strong> réglés dans ton appareil (par exemple Paris pour la France).</li>
+    <li><strong>Sans connexion</strong> : le jeu utilise une météo moyenne, sans rien envoyer.</li>
+  </ul>
+  <p>Tu peux retirer l'autorisation à tout moment dans les réglages Android de l'application (Autorisations, puis Position).</p>
+
+  <h2>6. Ce que le jeu ne collecte pas</h2>
+  <ul>
+    <li>Pas de mesure d'audience ni de suivi de ton comportement par le jeu lui-même.</li>
+    <li>Pas d'accès à tes contacts, ton micro, ton appareil photo ou tes fichiers. Pas de position précise (GPS) : seulement la position approximative facultative décrite à la section 5.</li>
+    <li>Pas de paiement : le jeu ne propose aucun achat pour le moment.</li>
+  </ul>
+  <p>Si une nouvelle fonction de ce genre est ajoutée plus tard, cette page sera mise à jour avant la version du jeu concernée.</p>
+
+  <h2>7. Où sont stockées les données, et combien de temps ?</h2>
+  <p>Les données en ligne sont hébergées par Google (Firebase), qui peut les traiter sur des serveurs situés hors de l'Union européenne, avec les garanties prévues par le RGPD. Elles sont gardées tant que tu utilises les fonctions en ligne. Tu peux demander leur suppression à tout moment (voir la section 8).</p>
+  <p>Les données liées aux publicités sont traitées par Google selon ses propres règles de confidentialité (<a href="https://policies.google.com/privacy?hl=fr">policies.google.com/privacy</a>).</p>
+  <p>Open-Meteo reçoit seulement une position arrondie au moment de chaque demande de météo ; le jeu n'y associe aucun identifiant.</p>
+  <p>Les données enregistrées sur ton appareil disparaissent quand tu désinstalles le jeu ou effaces ses données.</p>
+
+  <h2>8. Tes droits</h2>
+  <p>Conformément au RGPD, tu peux demander à consulter, corriger ou supprimer les données liées à ton jeu. Écris à l'adresse de la section 1 en indiquant ton <strong>code ami</strong> (Profil du jeu) et, si tu en as un, ton <strong>code de sauvegarde en ligne</strong> : c'est ce qui permet de retrouver tes données, puisque le jeu ne connaît pas ton nom. Tu peux aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+
+  <h2>9. Âge</h2>
+  <p>Arborea s'adresse aux personnes de 13 ans et plus.</p>
+
+  <footer>Arborea · Politique de confidentialité · Contact : support.arborea@gmail.com</footer>
+</main>
+
+<main class="feuille" lang="en" data-langue="en" hidden>
+  <p class="sur">Arborea mobile game</p>
+  <h1>Privacy policy</h1>
+  <p class="date">Last updated: 20 November 2026 · Publisher: Kinaïa, independent developer (France)</p>
+
+  <div class="bref">
+    In short: Arborea offers <strong>ads that you choose to watch</strong> to earn a bonus, and a small banner ad in the nest puzzles. They are provided by <strong>Google AdMob</strong>, with your consent in Europe. The game has <strong>no analytics tools</strong> and <strong>no purchases</strong>, and never asks for your name or e-mail. Some game data is sent online to make friends and online saves work. If you allow it, your <strong>approximate</strong> location is only used to match the forest weather with the weather where you live.
+  </div>
+
+  <h2>1. Who is responsible for your data?</h2>
+  <p>Arborea is published by Kinaïa, an independent developer based in France. For any question about your data, or to ask for it to be deleted, write to:</p>
+  <p class="mail">support.arborea@gmail.com</p>
+
+  <h2>2. Data stored on your device</h2>
+  <p>Your game (essence, tree level, animals, goals, settings) is saved in a file on your phone or tablet. It stays on your device, except in the cases described below.</p>
+  <p>Reminders (for example "your essence bubbles are ready") are notifications scheduled by the game on your device. No data is sent for them, and you can turn them off in your device settings.</p>
+
+  <h2>3. Data sent online</h2>
+  <p>The game uses <strong>Google Firebase</strong> (Authentication and Cloud Firestore), a Google service, for its online features:</p>
+  <ul>
+    <li><strong>An anonymous ID</strong>, created the first time you play. It contains no name, e-mail or phone number.</li>
+    <li><strong>For friends</strong>: your friend code, the nickname you choose (don't use your real name if you don't want to), the state of your tree and your Den (so your friends can visit them), a few game figures for the friends leaderboard (for example your essence or your puzzle times), the animals you ask for, and the gifts and trades between friends.</li>
+    <li><strong>For online saves</strong>: when you tap "Save online" (or when moving from an older version of the game to the Play Store version), a copy of your game is stored under a code. Anyone who knows this code can recover that game: keep it to yourself.</li>
+  </ul>
+  <p>This data is only used to make the game work. It is never sold, rented or used for advertising.</p>
+
+  <h2>4. Ads <span class="nouveau">New</span></h2>
+  <p>Arborea's ads are provided by <strong>Google AdMob</strong>, a Google service:</p>
+  <ul>
+    <li><strong>Rewarded ads</strong>: they never start on their own. You choose to watch a short video to earn a bonus (for example bait or a faster chest), a limited number of times per day.</li>
+    <li><strong>A banner</strong> at the bottom of the screen, only during the nest puzzles.</li>
+    <li>Ads are set to be <strong>suitable for all audiences</strong>.</li>
+  </ul>
+  <p>To show these ads, Google may receive information about your device (model, system, language, IP address, and the device's advertising ID if you allow it), as described on <a href="https://policies.google.com/technologies/partner-sites">Google's page about how it uses data from partner sites and apps</a>.</p>
+  <ul>
+    <li><strong>In Europe, the UK and Switzerland</strong>: the first time you play, a Google window asks for your consent. Without consent, ads are not personalised.</li>
+    <li><strong>You can change your mind at any time</strong>: in the game, Profile, then Options, then "My ad choices".</li>
+    <li>You can also reset or delete the advertising ID in your device settings (Google, then Ads).</li>
+  </ul>
+  <p>While the game is being tested, only Google test ads are shown.</p>
+
+  <h2>5. The forest weather</h2>
+  <p>In Arborea's forest, it rains, snows or gets foggy when it does in real life. To do this, the game asks once, through Android's permission window, for access to your <strong>approximate location</strong>. This is optional.</p>
+  <ul>
+    <li><strong>If you allow it</strong>: the game reads your device's last known approximate location, without turning on GPS, and <strong>rounds it to about 10 km</strong> (the scale of a town). This rounded location is sent to the free weather service <strong>Open-Meteo</strong> (open-meteo.com) to find out the weather. It is not sent to Firebase, is not shown to your friends and is used for nothing else.</li>
+    <li><strong>If you refuse</strong>: the game reads no location. It asks Open-Meteo for the weather of the big city matching the <strong>time zone</strong> or <strong>country</strong> set on your device (for example Paris for France).</li>
+    <li><strong>Offline</strong>: the game uses average weather, without sending anything.</li>
+  </ul>
+  <p>You can remove the permission at any time in the app's Android settings (Permissions, then Location).</p>
+
+  <h2>6. What the game does not collect</h2>
+  <ul>
+    <li>No analytics and no tracking of your behaviour by the game itself.</li>
+    <li>No access to your contacts, microphone, camera or files. No precise location (GPS): only the optional approximate location described in section 5.</li>
+    <li>No payments: the game offers no purchases for now.</li>
+  </ul>
+  <p>If a new feature of this kind is added later, this page will be updated before the version of the game that includes it.</p>
+
+  <h2>7. Where is the data stored, and for how long?</h2>
+  <p>Online data is hosted by Google (Firebase), which may process it on servers outside the European Union, with the safeguards provided by the GDPR. It is kept as long as you use the online features. You can ask for it to be deleted at any time (see section 8).</p>
+  <p>Ad-related data is processed by Google under its own privacy policy (<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>).</p>
+  <p>Open-Meteo only receives a rounded location at the time of each weather request; the game attaches no ID to it.</p>
+  <p>Data stored on your device disappears when you uninstall the game or clear its data.</p>
+
+  <h2>8. Your rights</h2>
+  <p>Under the GDPR, you can ask to see, correct or delete the data linked to your game. Write to the address in section 1 with your <strong>friend code</strong> (Profile in the game) and, if you have one, your <strong>online save code</strong>: that is how your data can be found, since the game does not know your name. You can also file a complaint with the CNIL (cnil.fr), the French data protection authority.</p>
+
+  <h2>9. Age</h2>
+  <p>Arborea is meant for people aged 13 and over.</p>
+
+  <footer>Arborea · Privacy policy · Contact: support.arborea@gmail.com</footer>
+</main>
+<script>
+(function(){
+  function montrer(l){
+    document.querySelectorAll('[data-langue]').forEach(function(m){ m.hidden = m.getAttribute('data-langue') !== l; });
+    document.querySelectorAll('[data-choix]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-choix') === l ? 'true' : 'false'); });
+    document.documentElement.lang = l;
+    document.title = l === 'fr' ? "Confidentialité d'Arborea" : 'Arborea privacy policy';
+  }
+  var l = (location.hash === '#en' || location.hash === '#fr') ? location.hash.slice(1)
+        : ((navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+  document.querySelectorAll('[data-choix]').forEach(function(b){ b.addEventListener('click', function(){ montrer(b.getAttribute('data-choix')); }); });
+  montrer(l);
+})();
+</script>
+
+</body></html>
